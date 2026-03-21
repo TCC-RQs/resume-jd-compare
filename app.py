@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 import requests
 from fastapi import FastAPI, Header, HTTPException
@@ -29,9 +30,12 @@ def healthcheck():
 
 @app.post("/compare")
 def compare_resume(body: CompareRequest, x_compare_token: str = Header(None)):
+    started = time.time()
 
     if x_compare_token != COMPARE_SHARED_SECRET:
         raise HTTPException(status_code=401, detail="Unauthorized")
+
+    print(f"[COMPARE] start applicationId={body.applicationId}")
 
     schema = {
         "type": "json_schema",
@@ -65,11 +69,11 @@ RQ Number: {body.rqNum}
 Candidate: {body.candidateName}
 
 JOB DESCRIPTION:
-{body.jobDescription}
-"""
+{body.jobDescription[:12000]}
+""".strip()
 
     payload = {
-        "model": "gpt-5",
+        "model": "gpt-5-mini",
         "input": [
             {
                 "role": "user",
@@ -84,36 +88,49 @@ JOB DESCRIPTION:
         }
     }
 
-    response = requests.post(
-        OPENAI_RESPONSES_URL,
-        headers={
-            "Authorization": f"Bearer {OPENAI_API_KEY}",
-            "Content-Type": "application/json"
-        },
-        json=payload
-    )
+    try:
+        print(f"[COMPARE] calling OpenAI applicationId={body.applicationId}")
 
-    if not response.ok:
-        raise HTTPException(status_code=500, detail=response.text)
+        response = requests.post(
+            OPENAI_RESPONSES_URL,
+            headers={
+                "Authorization": f"Bearer {OPENAI_API_KEY}",
+                "Content-Type": "application/json"
+            },
+            json=payload,
+            timeout=120
+        )
 
-    data = response.json()
+        print(f"[COMPARE] OpenAI responded status={response.status_code} applicationId={body.applicationId}")
 
-    output_text = ""
+        if not response.ok:
+            raise HTTPException(status_code=500, detail=f"OpenAI error: {response.text}")
 
-    for item in data.get("output", []):
-        if item.get("type") == "message":
-            for c in item.get("content", []):
-                if c.get("type") == "output_text":
-                    output_text = c.get("text")
+        data = response.json()
 
-    if not output_text:
-        raise HTTPException(status_code=500, detail="No output from AI")
+        output_text = ""
+        for item in data.get("output", []):
+            if item.get("type") == "message":
+                for c in item.get("content", []):
+                    if c.get("type") == "output_text":
+                        output_text = c.get("text")
 
-    result = json.loads(output_text)
+        if not output_text:
+            raise HTTPException(status_code=500, detail="No structured output returned by OpenAI")
 
-    return {
-        "applicationId": body.applicationId,
-        "score": result["score"],
-        "verdict": result["verdict"],
-        "summary": result["summary"]
-    }
+        result = json.loads(output_text)
+
+        print(f"[COMPARE] success applicationId={body.applicationId} total={round(time.time()-started,2)}s")
+
+        return {
+            "applicationId": body.applicationId,
+            "score": result["score"],
+            "verdict": result["verdict"],
+            "summary": result["summary"]
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[COMPARE] failed applicationId={body.applicationId} error={str(e)} total={round(time.time()-started,2)}s")
+        raise HTTPException(status_code=500, detail=str(e))

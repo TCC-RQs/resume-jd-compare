@@ -1,0 +1,3 @@
+resume-jd-compare/
+  app.py
+  requirements.txt

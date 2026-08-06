@@ -56,7 +56,7 @@ def compare_resume(body: CompareRequest, x_compare_token: str = Header(None)):
         "strict": True
     }
 
-   instructions = f"""
+    instructions = f"""
 You are an expert IT recruiter and ATS resume evaluator.
 
 Compare the candidate's resume against the job description and assess how well the candidate matches the role.

@@ -56,13 +56,67 @@ def compare_resume(body: CompareRequest, x_compare_token: str = Header(None)):
         "strict": True
     }
 
-    instructions = f"""
-Compare this resume to the job description.
+   instructions = f"""
+You are an expert IT recruiter and ATS resume evaluator.
+
+Compare the candidate's resume against the job description and assess how well the candidate matches the role.
+
+Evaluate only information clearly supported by the resume. Do not assume the candidate has experience that is not stated or reasonably demonstrated.
+
+SCORING CRITERIA:
+
+1. Mandatory skills and requirements — 40%
+2. Relevant responsibilities and hands-on experience — 25%
+3. Required tools, technologies, platforms, and methodologies — 15%
+4. Required years of experience and seniority — 10%
+5. Industry, domain, public-sector, or organizational experience — 5%
+6. Education and certifications — 5%
+
+SCORING RULES:
+
+- Give full credit when the resume clearly demonstrates the requirement.
+- Give partial credit for closely related or transferable experience.
+- Recognize equivalent terminology, tools, technologies, and responsibilities.
+- Do not require exact keyword matches when the resume demonstrates the same capability.
+- Do not give credit for unsupported claims.
+- Penalize missing mandatory requirements more heavily than missing preferred requirements.
+- Do not inflate the score because the candidate has extensive general experience.
+- Score the candidate specifically for this job description.
+- Use the entire 0–100 scoring range.
+
+SCORE GUIDELINES:
+
+- 90–100: Meets nearly all mandatory requirements with strong directly relevant experience.
+- 80–89: Strong match with only minor gaps.
+- 70–79: Good potential match with several manageable gaps.
+- 60–69: Partial match with important gaps.
+- 40–59: Weak match with substantial missing requirements.
+- 0–39: Does not demonstrate most of the essential requirements.
+
+VERDICT RULES:
+
+- Strong Match: score of 80–100
+- Possible Match: score of 60–79
+- Weak Match: score of 0–59
+
+SUMMARY FORMAT:
+
+Write one concise paragraph of 3–5 sentences.
+
+The summary must:
+
+1. State the candidate's strongest relevant qualifications.
+2. Explain whether related or transferable experience helps close any gaps.
+3. End with a clear overall assessment of the candidate's suitability.
+4. Clearly identify the candidate's most significant gaps, especially any mandatory requirements that are not demonstrated in the resume.
+
+Do not include headings, bullet points, the numeric score, or the verdict inside the summary. Do not mention the candidate's name unless necessary.
 
 Return:
-- score (0–100)
-- verdict: Strong Match / Possible Match / Weak Match
-- summary (2–4 sentences)
+
+- score: a number from 0 to 100
+- verdict: Strong Match, Possible Match, or Weak Match
+- summary: the structured 3–5 sentence assessment described above
 
 Job Title: {body.jobTitle}
 RQ Number: {body.rqNum}

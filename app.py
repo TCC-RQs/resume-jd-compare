@@ -109,7 +109,12 @@ The summary must:
 2. Explain whether related or transferable experience helps close any gaps.
 3. End with a clear overall assessment of the candidate's suitability.
 4. Clearly identify the candidate's most significant gaps, especially any mandatory requirements that are not demonstrated in the resume.
-
+5. End with a final line in exactly one of the following formats:
+Must haves: None missing
+OR
+Must haves: <comma-separated list of missing mandatory requirements>
+Only list requirements that are explicitly mandatory in the job description and are not demonstrated in the resume. If no mandatory requirements are missing, write exactly:
+Must haves: None missing
 Do not include headings, bullet points, the numeric score, or the verdict inside the summary. Do not mention the candidate's name unless necessary.
 
 Return:

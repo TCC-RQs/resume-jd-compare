@@ -101,10 +101,9 @@ VERDICT RULES:
 
 SUMMARY FORMAT:
 
-Write one concise paragraph of 3–5 sentences.
+Write a concise assessment of 3–5 sentences, followed by a separate final line.
 
-The summary must:
-
+The assessment must:
 1. State the candidate's strongest relevant qualifications.
 2. Explain whether related or transferable experience helps close any gaps.
 3. Provide a clear overall assessment of the candidate's suitability.

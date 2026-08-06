@@ -115,6 +115,8 @@ OR
 Must haves: <comma-separated list of missing mandatory requirements>
 Only list requirements that are explicitly mandatory in the job description and are not demonstrated in the resume. If no mandatory requirements are missing, write exactly:
 Must haves: None missing
+
+Do not list preferred, nice-to-have, asset, or desirable qualifications in the "Must haves" line. Only include requirements that are explicitly mandatory in the job description.
 Do not include headings, bullet points, the numeric score, or the verdict inside the summary. Do not mention the candidate's name unless necessary.
 
 Return:

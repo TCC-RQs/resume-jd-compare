@@ -145,7 +145,7 @@ JOB DESCRIPTION:
 """.strip()
 
     payload = {
-        "model": "gpt-5-mini",
+        "model": "gpt-6.1-terra",
         "input": [
             {
                 "role": "user",
